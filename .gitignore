@@ -1,0 +1,21 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+*.egg-info
+*.whl
+build/
+dist_sync/
+
+# C extensions
+*.so
+
+# tmpfiles
+*~
+
+# logfiles
+*.log
+
+# backupfiles
+*.bak
