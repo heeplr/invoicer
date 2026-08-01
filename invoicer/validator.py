@@ -54,7 +54,10 @@ class InvoiceValidator:
             proc.set_configuration_property("http://saxon.sf.net/feature/allowedProtocols", "")
             xslt_proc = proc.new_xslt30_processor()
             doc = proc.parse_xml(xml_text=xml.decode("utf-8"))
-            executable = xslt_proc.compile_stylesheet(stylesheet_file=xslt_path)
+            # read stylesheet
+            stylesheet = open(xslt_path).read()
+            # compile stylesheet
+            executable = xslt_proc.compile_stylesheet(stylesheet_text=stylesheet)
             # Perform the transformation (Schematron → SVRL)
             result = executable.transform_to_string(xdm_node=doc)
 
