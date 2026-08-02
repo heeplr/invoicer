@@ -21,7 +21,7 @@ class Loglevel(enum.Enum):
 @click.group()
 @click.option('--loglevel', '-l', type=click.Choice(Loglevel, case_sensitive=False), default="info", help="set loglevel", show_choices=True)
 @click.option('--logfile', '-L', type=click.Path("w"), help="path to where log output should be written")
-@click.option('--config', '-c', type=click.File("r"), help='path to config file')
+@click.option('--config', '-c', type=click.Path("r"), help='path to config file')
 @click.option('--parameter', '-p', "parameters", type=str, default=[], help='json to override a config parameter', multiple=True)
 @click.pass_context
 def invoicer(ctx, loglevel, config, logfile, parameters):
