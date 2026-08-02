@@ -1,0 +1,66 @@
+{
+    "data": {
+        "trade": {
+            "agreement": {
+                "seller": {
+                    "name": "Doe Inc.",
+                    "legal_organization": {
+                        "id": "HRB 1234567"
+                    },
+                    "contact": {
+                        "person_name": "John Doe",
+                        "telephone": {
+                            "number": "+1-555-1234"
+                        },
+                        "email": {
+                            "address": "j.doe@example.com"
+                        }
+                    },
+                    "address": {
+                        "line_one": "Example Ave 4",
+                        "postcode": "1234567",
+                        "city_name": "Exampleton",
+                        "country_id": "US"
+                    },
+                    "electronic_address": {
+                        "uri_ID": {
+                            "is_tuple": true,
+                            "values": [ "EM", "j.doe@example.com" ]
+                        }
+                    },
+                    "tax_registrations": [
+                        {
+                            "id": {
+                                "is_tuple": true,
+                                "values": [
+                                    "VA",
+                                    "DE000000000"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "settlement": {
+                "currency_code": "EUR",
+                "payment_means": [{
+                    "type_code": "58",
+                    "information": [
+                        "SEPA credit transfer"
+                    ],
+                    "payee_account": {
+                        "iban": "DE75512108001245126199",
+                        "account_name": "Doe Inc."
+                    },
+                    "payee_institution": {
+                        "bic": "PBNKDEFF"
+                    }
+                }]
+            }
+        }
+    },
+    "settings": {
+        "date_format": "%d.%m.%Y",
+        "precision": 2
+    }
+}

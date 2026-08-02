@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   id="svg24760"
+   version="1.1"
+   viewBox="0 0 595.27559 841.88976"
+   height="297mm"
+   width="210mm"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   sodipodi:docname="template-first-page.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="640"
+     inkscape:window-height="480"
+     id="namedview2289"
+     showgrid="false"
+     inkscape:zoom="0.94406782"
+     inkscape:cx="202.31597"
+     inkscape:cy="373.38419"
+     inkscape:current-layer="g2"
+     showguides="false"
+     inkscape:document-rotation="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:document-units="mm"
+     inkscape:showpageshadow="2"
+     inkscape:deskcolor="#d1d1d1" />
+  <metadata
+     id="metadata29771">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <defs
+     id="defs24762">
+    <clipPath
+       id="clip1">
+      <path
+         id="path25967"
+         d="m 42.5,796 19.5,0 0,6 -19.5,0 z m 0,0" />
+    </clipPath>
+    <clipPath
+       id="clip2">
+      <path
+         id="path25970"
+         d="m 565,779 1.80078,0 0,5 L 565,784 Z m 0,0" />
+    </clipPath>
+    <clipPath
+       id="clip3">
+      <path
+         id="path25973"
+         d="m 563,786 3.80078,0 0,6 L 563,792 Z m 0,0" />
+    </clipPath>
+    <clipPath
+       id="clip4">
+      <path
+         id="path25976"
+         d="m 562,793 4.80078,0 0,6 L 562,799 Z m 0,0" />
+    </clipPath>
+    <clipPath
+       id="clip5">
+      <path
+         id="path25979"
+         d="m 565,801 1.80078,0 0,6 L 565,807 Z m 0,0" />
+    </clipPath>
+    <clipPath
+       id="clip6">
+      <path
+         id="path25982"
+         d="m 532,809 34.80078,0 0,6 L 532,815 Z m 0,0" />
+    </clipPath>
+  </defs>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="Layer 2"
+     style="display:inline">
+    {%- macro currency(val) %}
+    {{-  ("{:,.2f}".format(val)) |replace(".","&") |replace(",",".") |replace("&",",")}}
+    {%- endmacro %}
+    {% set desc_length = 36 %}
+    {% set currency_symbol = "€" %}
+    {% set line_height = 34.152 %}
+    {% set itemcount = trade['items']|length %}
+    {% set table_height = (itemcount-1) * line_height %}
+    <g
+       id="g5"
+       inkscape:label="footer">
+      <g
+       id="g26317"
+       transform="translate(0,12.807831)">
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:7px;line-height:125%;font-family:Arial;-inkscape-font-specification:'Arial Bold';letter-spacing:0px;word-spacing:0px;fill:#636363;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         x="42.494141"
+         y="778.18488"
+         id="text1"><tspan
+           id="tspan1"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:7px;font-family:Arial;-inkscape-font-specification:'Arial Bold';fill:#636363;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="42.494141"
+           y="778.18488">{{ trade.agreement.seller.contact.person_name }}</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:7px;line-height:112%;font-family:Arial;-inkscape-font-specification:'Arial Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#636363;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         x="42.493164"
+         y="785.98486"
+         id="text1-9"><tspan
+           id="tspan1-1"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7px;line-height:112%;font-family:Arial;-inkscape-font-specification:Arial;fill:#636363;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="42.493164"
+           y="785.98486">{{ trade.agreement.seller.name }}</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7px;line-height:112%;font-family:Arial;-inkscape-font-specification:Arial;fill:#636363;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="42.493164"
+           y="793.82489"
+           id="tspan2">{{ trade.agreement.seller.address.line_one }}</tspan><tspan
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:7px;line-height:112%;font-family:Arial;-inkscape-font-specification:Arial;fill:#636363;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="42.493164"
+           y="801.66486"
+           id="tspan3">{{ trade.agreement.seller.address.postcode }} {{ trade.agreement.seller.address.city_name }}</tspan></text>
+    </g>
+      <g
+       id="g7149"
+       transform="translate(42.406001)">
+        <g
+         transform="translate(-34.088576,2.2450189)"
+         id="g6347">
+        <text
+           xml:space="preserve"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0.67;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;word-spacing:0px;text-anchor:end;display:inline;fill:#636363;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           x="252.23694"
+           y="794.88489"
+           id="text6292-2"><tspan
+             id="tspan6294-8"
+             x="262.23694"
+             y="794.88489"
+             style="font-size:7px;line-height:0.67;text-align:end;text-anchor:end">Tel:</tspan><tspan
+             x="262.23694"
+             y="802.92487"
+             style="font-size:7px;line-height:0.67;text-align:end;text-anchor:end"
+             id="tspan4">Email:</tspan><tspan
+             x="262.23694"
+             y="810.9649"
+             style="font-size:7px;line-height:0.67;text-align:end;text-anchor:end"
+             id="tspan5">Ust-IdNr.:</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0.67;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#636363;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           x="322.48755"
+           y="794.88977"
+           id="text6292-2-9"><tspan
+             x="312.48755"
+             y="794.88977"
+             style="font-size:7px;line-height:0.67;text-align:center;text-anchor:middle"
+             id="tspan5-6">{{ trade.agreement.seller.contact.telephone.number }}</tspan><tspan
+             x="312.48755"
+             y="802.92975"
+             style="font-size:7px;line-height:0.67;text-align:center;text-anchor:middle"
+             id="tspan7">{{ trade.agreement.seller.electronic_address.uri_ID[1] }}</tspan><tspan
+             x="312.48755"
+             y="810.96979"
+             style="font-size:7px;line-height:0.67;text-align:center;text-anchor:middle"
+             id="tspan8">{{ trade.agreement.seller.tax_registrations[0].id._text }}</tspan></text>
+      </g>
+    </g>
+      <g
+       id="g12582"
+       transform="translate(31.950912,123.81008)"
+       style="display:inline">
+      <g
+         id="g9327"
+         transform="matrix(0.99999997,0,0,-0.99999997,-18.172054,712.94362)">
+        <text
+           transform="matrix(1,0,0,-1,495.2,45.761)"
+           style="font-variant:normal;font-weight:bold;font-size:7px;font-family:Arial;-inkscape-font-specification:Arial-BoldMT;writing-mode:lr-tb;fill:#666666;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9331"
+           x="56.245766"
+           y="0"><tspan
+             id="tspan9329"
+             style="text-align:end;text-anchor:end"
+             x="56.245766"
+             y="0">Bankverbindung:</tspan></text>
+      </g>
+      <g
+         id="g9333"
+         transform="matrix(0.99999997,0,0,-0.99999997,-18.671113,712.94362)">
+        <text
+           transform="matrix(1,0,0,-1,435.3,37.961)"
+           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#666666;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9337"><tspan
+             x="0"
+             id="tspan9335"
+             y="0" /></text>
+      </g>
+      <g
+         id="g9339"
+         transform="matrix(0.99999997,0,0,-0.99999997,-18.671113,712.94362)">
+        <text
+           transform="matrix(1,0,0,-1,455.5,37.961)"
+           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#666666;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9343"
+           x="96.383301"
+           y="0"><tspan
+             id="tspan9341"
+             x="96.383301"
+             y="0"
+             style="text-align:end;text-anchor:end">IBAN: {{ trade.settlement.payment_means[0].payee_account.iban }}</tspan></text>
+      </g>
+      <g
+         id="g9345"
+         transform="matrix(0.99999997,0,0,-0.99999997,-18.671113,712.94362)">
+        <text
+           transform="matrix(1,0,0,-1,488.2,30.061)"
+           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#666666;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9349"><tspan
+             x="0"
+             id="tspan9347"
+             y="0" /></text>
+      </g>
+      <g
+         id="g9351"
+         transform="matrix(0.99999997,0,0,-0.99999997,-19.649336,712.94362)">
+        <text
+           transform="matrix(1,0,0,-1,503.8,30.061)"
+           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#666666;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9355"
+           x="48.989746"
+           y="0"><tspan
+             id="tspan9353"
+             x="48.989746"
+             y="0"
+             style="text-align:end;text-anchor:end">BIC: {{ trade.settlement.payment_means[0].payee_institution.bic }}</tspan></text>
+      </g>
+      <g
+         id="g9357"
+         transform="matrix(0.99999997,0,0,-0.99999997,6.3791792,712.94362)">
+        <text
+           transform="matrix(1,0,0,-1,466,22.261)"
+           style="font-variant:normal;font-weight:normal;font-size:7px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#666666;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9361"
+           x="60.76123"
+           y="0"><tspan
+             id="tspan9359"
+             x="60.76123"
+             y="0"
+             style="text-align:end;text-anchor:end">{{ payee_institution_name }}</tspan></text>
+      </g>
+    </g>
+    </g>
+    {% if page == pagecount %}
+    <g
+       id="g3"
+       inkscape:label="summation"
+       transform="translate(0, {{ table_height }})">
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+       d="M 42.5,466.08976 H 565.10156"
+       id="path2" />
+    <path
+       style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:none"
+       d="m 42.5,480.58976 h 522.60156 v 2.5 H 42.5 Z m 0,0"
+       id="path3" />
+    <text
+       xml:space="preserve"
+       style="font-size:10px;line-height:125%;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="43.503906"
+       y="436.58878"
+       id="text9-5"><tspan
+         sodipodi:role="line"
+         id="tspan9-46"
+         style="font-size:10px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+         x="43.503906"
+         y="436.58878">Summe (netto)</tspan></text>
+
+      <text
+         id="text32341-9-4"
+         y="436.48148"
+         x="564.37354"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9px;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         xml:space="preserve"><tspan
+           style="font-size:10.5px;text-align:end;text-anchor:end"
+           y="436.48148"
+           x="564.37354"
+           id="tspan32343-1-3">{{ currency(trade.settlement.monetary_summation.tax_basis_total) }} {{ currency_symbol }}</tspan></text>
+      <text
+         id="text32341-9-4-6"
+         y="462.8732"
+         x="564.37354"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9px;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:end;letter-spacing:0px;word-spacing:0px;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         xml:space="preserve"><tspan
+           style="font-size:10.5px;text-align:end;text-anchor:end"
+           y="462.8732"
+           x="564.37354"
+           id="tspan32343-1-3-7">{{ currency(trade.settlement.monetary_summation.tax_total[0]) }} {{ currency_symbol }}</tspan></text>
+      <text
+         id="text32341-9-4-6-6"
+         y="478.5838"
+         x="564.5376"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:9px;line-height:0%;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:end;letter-spacing:0px;word-spacing:0px;text-anchor:end;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         xml:space="preserve"><tspan
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.5px;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:end;text-anchor:end"
+           y="478.5838"
+           x="564.5376"
+           id="tspan32343-1-3-7-9">{{ currency(trade.settlement.monetary_summation.due_amount) }} {{ currency_symbol }}</tspan></text>
+     <text
+       xml:space="preserve"
+       style="font-size:9px;line-height:125%;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="43.495605"
+       y="463.2045"
+       id="text9-5-6"><tspan
+         sodipodi:role="line"
+         id="tspan9-46-3"
+         style="font-size:9px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+         x="43.495605"
+         y="463.2045">Umsatzsteuer 19% für diesen Betrag</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10px;line-height:125%;font-family:Arial;-inkscape-font-specification:'Arial Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="43.501953"
+       y="478.81378"
+       id="text9-5-9"><tspan
+         sodipodi:role="line"
+         id="tspan9-46-9"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10px;font-family:Arial;-inkscape-font-specification:'Arial Bold';fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+         x="43.501953"
+         y="478.81378">Rechnungsbetrag (brutto)</tspan></text>
+    </g>
+    <g
+       id="g4"
+       inkscape:label="iban"
+       transform="translate(0, {{ table_height - 10 }})">
+      <path
+         d="m 42.5,568.58898 h 289.36099 v -18.454 H 42.5 Z"
+         style="display:inline;fill:#eeeeee;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.999997"
+         id="path9367" />
+      <path
+         d="m 42.5,605.43998 h 289.36099 v -18.454 H 42.5 Z"
+         style="display:inline;fill:#eeeeee;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.999997"
+         id="path9369" />
+      <path
+         d="m 42.5,642.28998 h 289.36099 v -18.454 H 42.5 Z"
+         style="display:inline;fill:#eeeeee;fill-opacity:1;fill-rule:evenodd;stroke:none;stroke-width:0.999997"
+         id="path9371" />
+      <g
+         id="g9611"
+         transform="matrix(0.99999997,0,0,-0.99999997,-15.015001,900.52597)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,58.592,337.549)"
+           style="font-variant:normal;font-weight:normal;font-size:10.006px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9615"><tspan
+             x="0 6.6940141 14.998994 20.592348 23.384022 28.977377 34.570728 40.164085 45.757439 49.059418 51.851093"
+             y="0"
+             sodipodi:role="line"
+             id="tspan9613">Empfänger:</tspan></text>
+      </g>
+      <g
+         id="g9617"
+         transform="matrix(0.99999997,0,0,-0.99999997,-15.015001,900.52597)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,169.512,338.456)"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.006px;font-family:Courier;-inkscape-font-specification:Courier;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9621"><tspan
+             sodipodi:role="line"
+             id="tspan9619"
+             x="0"
+             y="0">{{ trade.agreement.seller.name }}</tspan></text>
+      </g>
+      <g
+         id="g9623"
+         transform="matrix(0.99999997,0,0,-0.99999997,-15.015001,900.52597)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,58.592,319.152)"
+           style="font-variant:normal;font-weight:normal;font-size:10.006px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9627"><tspan
+             x="0 6.6940141 12.287368 17.880722 22.883722 25.675396"
+             y="0"
+             sodipodi:role="line"
+             id="tspan9625">Bank:</tspan></text>
+      </g>
+      <g
+         id="g9629"
+         transform="matrix(0.99999997,0,0,-0.99999997,-15.015001,900.52597)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,169.512,319.974)"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.006px;font-family:Courier;-inkscape-font-specification:Courier;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9633"><tspan
+             sodipodi:role="line"
+             id="tspan9631"
+             x="0"
+             y="0">{{ payee_institution_name }}</tspan></text>
+      </g>
+      <g
+         id="g9635"
+         transform="matrix(0.99999997,0,0,-0.99999997,-15.015001,900.52597)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,58.592,300.755)"
+           style="font-variant:normal;font-weight:normal;font-size:10.006px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9639"><tspan
+             x="0 2.7916739 9.4856882 16.179703 23.384022"
+             y="0"
+             sodipodi:role="line"
+             id="tspan9637">IBAN:</tspan></text>
+      </g>
+      <g
+         id="g9641"
+         transform="matrix(0.99999997,0,0,-0.99999997,-15.015001,900.52597)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,169.512,301.549)"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.006px;font-family:Courier;-inkscape-font-specification:Courier;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9645"><tspan
+             sodipodi:role="line"
+             id="tspan9643"
+             x="0"
+             y="0">{{ trade.settlement.payment_means[0].payee_account.iban }}</tspan></text>
+      </g>
+      <g
+         id="g9647"
+         transform="matrix(0.99999997,0,0,-0.99999997,-15.015001,900.52597)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,58.592,282.274)"
+           style="font-variant:normal;font-weight:normal;font-size:10.006px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9651"><tspan
+             x="0 6.6940141 9.4856882 16.690008 19.481682"
+             y="0"
+             sodipodi:role="line"
+             id="tspan9649">BIC:</tspan></text>
+      </g>
+      <g
+         id="g9653"
+         transform="matrix(0.99999997,0,0,-0.99999997,-15.015001,900.52597)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,169.512,283.152)"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.006px;font-family:Courier;-inkscape-font-specification:Courier;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9657"><tspan
+             sodipodi:role="line"
+             id="tspan9655"
+             x="0"
+             y="0">{{ trade.settlement.payment_means[0].payee_institution.bic }}</tspan></text>
+      </g>
+      <text
+       xml:space="preserve"
+       style="font-size:10px;line-height:125%;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="43.501953"
+       y="669.8313"
+       id="text9"><tspan
+         sodipodi:role="line"
+         id="tspan9"
+         style="font-size:10px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+         x="43.501953"
+         y="669.8313">besten Dank &amp; freundliche Grüße</tspan></text>
+      <g
+         id="g9659"
+         transform="matrix(0.99999997,0,0,-0.99999997,-15.015001,900.52597)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,58.592,263.848)"
+           style="font-variant:normal;font-weight:normal;font-size:10.006px;font-family:ArialMT;-inkscape-font-specification:ArialMT;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9663"><tspan
+             x="0 6.6940141 12.287368 15.589348 22.793669 28.387022 33.980377 39.57373 45.167084 50.760437 56.35379 61.356792 66.359795 73.56411 79.157463 84.160469 89.163467"
+             y="0"
+             sodipodi:role="line"
+             id="tspan9661">Verwendungszweck:</tspan></text>
+      </g>
+      <g
+         id="g9653-8"
+         transform="matrix(0.99999997,0,0,-0.99999997,-16.916141,919.00164)"
+         style="display:inline">
+        <text
+           transform="matrix(1,0,0,-1,169.512,283.152)"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:10.006px;font-family:Courier;-inkscape-font-specification:Courier;writing-mode:lr-tb;fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="text9657-7"><tspan
+             x="2.25"
+             y="0"
+             sodipodi:role="line"
+             id="tspan9655-9">{{ header.id }}</tspan></text>
+      </g>
+      <text
+       xml:space="preserve"
+       style="font-size:10px;line-height:125%;font-family:Arial;-inkscape-font-specification:Arial;letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       x="43.501953"
+       y="536.01379"
+       id="text9-9"><tspan
+         sodipodi:role="line"
+         id="tspan9-4"
+         style="font-size:10px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+         x="43.501953"
+         y="536.01379">Bitte überweisen Sie den Betrag auf das Konto:</tspan></text>
+    </g>
+    {% endif %}
+    {% for item in trade['items'] %}
+    <g
+       id="item{{ item.document.line_id }}"
+       inkscape:label="table_item"
+       style="display:inline"
+       transform="translate(0, {{ ((loop.index-1) * line_height ) - 300 }})">
+      <g
+         id="line">
+        <path
+           id="path26697"
+           d="M 42.5,400.15554 H 565.10156"
+           style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1" />
+        <path
+           style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+           d="M 42.5,400.15554 V 366.05398"
+           id="path26703" />
+        <path
+           style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+           d="M 101.80078,400.15554 V 366.0548"
+           id="path26705" />
+        <path
+           id="path26709"
+           d="M 257.89844,400.15554 V 366.0548"
+           style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1" />
+        <path
+           id="path26711"
+           d="M 418.5,400.15554 V 366.0548"
+           style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1" />
+        <path
+           style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+           d="M 452.5,400.15554 V 366.0548"
+           id="path26713" />
+        <path
+           style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+           d="M 503.39844,400.15554 V 366.0548"
+           id="path26715" />
+        <path
+           style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+           d="M 565.10156,400.15554 V 366.0548"
+           id="path26717" />
+        <path
+           id="path26697-6"
+           d="M 42.5,366.10398 H 565.10156"
+           style="display:inline;fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1" />
+      </g>
+      <g
+         id="line_texts">
+        <text
+           id="von"
+           y="385.41006"
+           x="45.019287"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9px;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:start;letter-spacing:0px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           xml:space="preserve"><tspan
+             id="tspan32327"
+             y="380.41006"
+             x="45.019287"
+             style="font-size:8px">{{ item.settlement.period.start._value.strftime(date_format) }} -</tspan></text>
+        <text
+           id="netto"
+           y="391.41202"
+           x="476.67227"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9px;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           xml:space="preserve"><tspan
+             y="385.445105"
+             x="476.67227"
+             id="tspan32343"
+             style="font-size:8px">{{ currency(item.agreement.net.amount) }} {{ currency_symbol }}</tspan></text>
+        <text
+           id="netto_total"
+           y="391.41202"
+           x="533.0802"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9px;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           xml:space="preserve"><tspan
+             y="385.445105"
+             x="533.0802"
+             id="tspan32343-1"
+             style="font-size:8px">{{ currency(item.settlement.monetary_summation.total_amount) }} {{ currency_symbol }}</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           x="184.95166"
+           y="391.41202"
+           id="projekt"><tspan
+             sodipodi:role="line"
+             id="tspan6423"
+             x="184.95166"
+             y="385.445105"
+             style="font-size:8px;line-height:1.25">{{ item.product.name }}</tspan></text>
+        {% set description = item.product.description | string %}
+        {% if description | length > desc_length %}
+          {% set desc1 = description[0:desc_length].strip() %}
+          {% set desc2 = description[desc_length:desc_length*2].strip() %}
+          {% set desc3 = description[desc_length*2:].strip() %}
+        {% else %}
+          {% set desc1 = "" %}
+          {% set desc2 = description[0:desc_length].strip() %}
+          {% set desc3 = "" %}
+        {% endif %}
+        <text
+           xml:space="preserve"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:left;letter-spacing:0px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           x="260"
+           y="375.45105"
+           id="beschreibung1"><tspan
+             sodipodi:role="line"
+             id="tspan6423-8"
+             x="260"
+             y="375.45105"
+             style="font-size:8px;line-height:1.25">{{ desc1 }}</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:left;letter-spacing:0px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           x="260"
+           y="385.45105"
+           id="beschreibung2"><tspan
+             sodipodi:role="line"
+             id="tspan6423-8"
+             x="260"
+             y="385.45105"
+             style="font-size:8px;line-height:1.25">{{ desc2 }}</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:left;letter-spacing:0px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           x="260"
+           y="395.45105"
+           id="beschreibung3"><tspan
+             sodipodi:role="line"
+             id="tspan6423-8"
+             x="260"
+             y="395.45105"
+             style="font-size:8px;line-height:1.25">{{ desc3 }}</tspan></text>
+        <text
+           id="bis"
+           y="399.72739"
+           x="44.601116"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9px;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:start;letter-spacing:0px;word-spacing:0px;text-anchor:start;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           xml:space="preserve"><tspan
+             id="tspan32327-8"
+             y="394.72739"
+             x="44.601116"
+             style="font-size:8px;stroke-width:1px">{{ item.settlement.period.end._value.strftime(date_format) }}</tspan></text>
+        <text
+           id="anzahl"
+           y="391.41006"
+           x="435.27789"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:9px;line-height:0%;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+           xml:space="preserve"><tspan
+             y="385.445105"
+             x="433.27789"
+             id="tspan32343-8"
+             style="font-size:8px">{{ "%.0f" | format(item.delivery.billed_quantity._amount) }} {{ symbol(item.delivery.billed_quantity._unit_code) }}</tspan></text>
+      </g>
+    </g>
+    {% endfor %}
+    {% if itemcount > 0 %}
+    <g
+       id="g1"
+       inkscape:label="table_header"
+       style="display:inline">
+      <path
+         style="display:inline;fill:#e6e6e6;fill-opacity:1;fill-rule:evenodd;stroke:none"
+         d="M 42.5,366.19132 H 565.10156 V 350.4882 H 42.5 Z m 0,0"
+         id="path26679" />
+      <path
+         style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+         d="M 42.5,350.69132 H 565.10156"
+         id="path26693"
+         sodipodi:nodetypes="cc" />
+      <path
+         id="path26695"
+         d="m 42.5,366.0548 522.60156,-8.2e-4"
+         style="fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+         inkscape:connector-curvature="0"
+         sodipodi:nodetypes="cc" />
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;line-height:125%;font-family:Arial;-inkscape-font-specification:'Arial Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         x="311.49023"
+         y="361.28781"
+         id="beschreibung_h"><tspan
+           sodipodi:role="line"
+           id="tspan19-2"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;font-family:Arial;-inkscape-font-specification:'Arial Bold';fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="311.49023"
+           y="361.28781">Beschreibung</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;line-height:125%;font-family:Arial;-inkscape-font-specification:'Arial Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         x="422.44"
+         y="361.28586"
+         id="anzahl_h"><tspan
+           sodipodi:role="line"
+           id="tspan19-28"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;font-family:Arial;-inkscape-font-specification:'Arial Bold';fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="422.44"
+           y="361.28586">Anzahl</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;line-height:125%;font-family:Arial;-inkscape-font-specification:'Arial Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         x="474.59219"
+         y="361.28781"
+         id="je_h"><tspan
+           sodipodi:role="line"
+           id="tspan19-4"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;font-family:Arial;-inkscape-font-specification:'Arial Bold';fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="474.59219"
+           y="361.28781">je</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;line-height:125%;font-family:Arial;-inkscape-font-specification:'Arial Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         x="519.8078"
+         y="361.29172"
+         id="summe_h"><tspan
+           sodipodi:role="line"
+           id="tspan19-63"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;font-family:Arial;-inkscape-font-specification:'Arial Bold';fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="519.8078"
+           y="361.29172">Summe</tspan></text>
+      <path
+         style="display:inline;fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+         d="M 503.39844,366.0548 V 350.69102 M 452.5,366.0548 v -15.36378 m -34,15.36378 V 350.69102 M 257.89844,366.0548 V 350.69102 M 101.80078,366.0548 V 350.69102 M 42.5,366.0548 v -15.36348"
+         id="path26717-7"
+         sodipodi:nodetypes="cccccccccccc" />
+      <path
+         style="display:inline;fill:none;stroke:#000000;stroke-width:0.1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1"
+         d="M 565.05156,366.02165 V 350.65787"
+         id="path26717-2"
+         sodipodi:nodetypes="cc" />
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;line-height:125%;font-family:Arial;-inkscape-font-specification:'Arial Bold';letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         x="59.700001"
+         y="361.23898"
+         id="datum_h"><tspan
+           sodipodi:role="line"
+           id="tspan19"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;font-family:Arial;-inkscape-font-specification:'Arial Bold';fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="59.700001"
+           y="361.23898">Datum</tspan></text>
+      <text
+         xml:space="preserve"
+         style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;line-height:125%;font-family:Arial;-inkscape-font-specification:'Arial Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         x="171.14648"
+         y="361.28781"
+         id="projekt_h"><tspan
+           sodipodi:role="line"
+           id="tspan19-6"
+           style="font-style:normal;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:8px;font-family:Arial;-inkscape-font-specification:'Arial Bold';fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.75px"
+           x="171.14648"
+           y="361.28781">Projekt</tspan></text>
+    </g>
+    {% endif %}
+  </g>
+</svg>

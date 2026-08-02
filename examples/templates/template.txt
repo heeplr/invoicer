@@ -1,0 +1,43 @@
+{%- macro currency(val) %}
+{{-  ("{:,.2f}".format(val)) |replace(".","&") |replace(",",".") |replace("&",",")}}
+{%- endmacro %}
+{% set desc_length = 36 %}
+{% set currency_symbol = "€" %}
+{% set line_height = 34.152 %}
+{% set itemcount = trade['items']|length %}
+{% set table_height = (itemcount-1) * line_height %}
+
+{{ trade.agreement.seller.contact.person_name }}
+{{ trade.agreement.seller.name }}
+{{ trade.agreement.seller.address.line_one }}
+{{ trade.agreement.seller.address.postcode }} {{ trade.agreement.seller.address.city_name }}
+
+
+{{ trade.agreement.seller.contact.telephone.number }}
+{{ trade.agreement.seller.electronic_address.uri_ID[1] }}
+{{ trade.agreement.seller.tax_registrations[0].id._text }}
+
+
+
+{% for item in trade['items'] %}
+{{ item.document.line_id }}) {{ item.product.name }}
+    Beschreibung:   {{ item.product.description }}
+    Preis:          {{ currency(item.agreement.net.amount) }} {{ currency_symbol }}
+    Menge:          {{ "%.0f" | format(item.delivery.billed_quantity._amount) }} {{ symbol(item.delivery.billed_quantity._unit_code) }}
+    Summe:          {{ currency(item.settlement.monetary_summation.total_amount) }} {{ currency_symbol }}
+
+{% endfor %}
+
+
+Brutto: {{ currency(trade.settlement.monetary_summation.tax_basis_total) }} {{ currency_symbol }}
+USt:    {{ currency(trade.settlement.monetary_summation.tax_total[0]) }} {{ currency_symbol }}
+-----------------------------------------------------------------------
+Netto:  {{ currency(trade.settlement.monetary_summation.due_amount) }} {{ currency_symbol }}
+=======================================================================
+
+
+{{ trade.agreement.seller.name }}
+IBAN:               {{ trade.settlement.payment_means[0].payee_account.iban }}
+BIC:                {{ trade.settlement.payment_means[0].payee_institution.bic }}
+Bank:               {{ payee_institution_name }}
+Verwendungszweck:   {{ header.id }}

@@ -1,0 +1,192 @@
+{
+    "settings": {
+        "schema": "FACTUR-X_XRECHNUNG_CrossIndustryInvoice_100pD16B",
+        "generator": "rsvgconvert",
+        "template_for_page": {
+            "*": "examples/templates/template.svg",
+            "1": "examples/templates/template-first-page.svg"
+        },
+        "generator": "rsvgconvert",
+        "rowcount_per_page": {
+            "*": {
+                "w_footer": 12,
+                "wo_footer": 19
+            },
+            "1": {
+                "w_footer": 6,
+                "wo_footer": 10
+            }
+        }
+    },
+    "data": {
+        "context": {
+            "business_parameter": {
+                "id": "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0"
+            },
+            "guideline_parameter": {
+                "id": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0"
+            }
+        },
+        "header": {
+            "id": "RE1337",
+            "type_code": "380",
+            "issue_date_time": null
+        },
+        "trade": {
+            "items": [
+                {
+                    "document": {
+                        "line_id": "1"
+                    },
+                    "product": {
+                        "name": "Rainbow",
+                        "description": "calibrated full spectrum light diffraction"
+                    },
+                    "agreement": {
+                        "net": {
+                            "amount": 500.00,
+                            "basis_quantity": {
+                                "is_tuple": true,
+                                "values": [2.0, "HUR"]
+                            }
+                        }
+                    },
+                    "delivery": {
+                        "billed_quantity": {
+                            "is_tuple": true,
+                            "values": [2.0, "HUR"]
+                        }
+                    },
+                    "settlement": {
+                        "trade_tax": {
+                            "type_code": "VAT",
+                            "category_code": "S",
+                            "rate_applicable_percent": 19.00
+                        },
+                        "monetary_summation": {
+                            "total_amount": 1000.00
+                        },
+                        "period": {
+                            "start": "01.01.1979",
+                            "end": "31.12.1979"
+                        }
+                    }
+                },
+                {
+                    "document": {
+                        "line_id": "1"
+                    },
+                    "product": {
+                        "name": "Rainbow",
+                        "description": "calibrated full spectrum light diffraction"
+                    },
+                    "agreement": {
+                        "net": {
+                            "amount": 500.00,
+                            "basis_quantity": {
+                                "is_tuple": true,
+                                "values": [2.0, "HUR"]
+                            }
+                        }
+                    },
+                    "delivery": {
+                        "billed_quantity": {
+                            "is_tuple": true,
+                            "values": [2.0, "HUR"]
+                        }
+                    },
+                    "settlement": {
+                        "trade_tax": {
+                            "type_code": "VAT",
+                            "category_code": "S",
+                            "rate_applicable_percent": 19.00
+                        },
+                        "monetary_summation": {
+                            "total_amount": 1000.00
+                        },
+                        "period": {
+                            "start": "01.01.1979",
+                            "end": "31.12.1979"
+                        }
+                    }
+                }
+            ],
+            "agreement": {
+                "buyer_reference": "leitweg-id",
+                "buyer": {
+                    "name": "Musterfirma GmbH",
+                    "id": "100000000",
+                    "legal_organization": {
+                        "id": "HBR 7654321"
+                    },
+                    "contact": {
+                        "person_name": "Max Mustermann",
+                        "telephone": {
+                            "number": "+1-555-4321"
+                        },
+                        "email": {
+                            "address": "m.mm@example.com"
+                        }
+                    },
+                    "address": {
+                        "line_one": "Musterstrasse 1",
+                        "postcode": "10000",
+                        "city_name": "Musterstadt",
+                        "country_id": "DE"
+                    },
+                    "electronic_address": {
+                        "uri_ID": {
+                            "is_tuple": true,
+                            "values": [ "EM", "m.m@example.com" ]
+                        }
+                    },
+                    "tax_registrations": [
+                        {
+                            "id": {
+                                "is_tuple": true,
+                                "values": [
+                                    "VA",
+                                    "DE000000001"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "contract": {
+                    "issuer_assigned_id": "the-contract-id"
+                },
+                "procuring_project_type": {
+                    "id": "the-project-id",
+                    "name": "the project name"
+                }
+            },
+            "settlement": {
+                "payment_reference": "RE1337",
+                "trade_tax": [{
+                    "calculated_amount": 380.0,
+                    "type_code": "VAT",
+                    "basis_amount": 2000.0,
+                    "category_code": "S",
+                    "rate_applicable_percent": 19.0
+                }],
+                "period": {
+                    "start": "01.01.1979",
+                    "end": "31.12.1979"
+                },
+                "terms": [
+                    { "due": "31.12.1979" }
+                ],
+                "monetary_summation": {
+                    "line_total": 2000.0,
+                    "tax_basis_total": 2000.0,
+                    "tax_total": {
+                        "is_tuple": true,
+                        "values": [ 380.0, "EUR" ]
+                    },
+                    "grand_total": 2380.0,
+                    "due_amount": 2380.0
+                }
+            }
+        }
+    }
+}
