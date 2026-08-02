@@ -169,11 +169,11 @@ class Invoicer():
         :param params: json encoded params to override invoice json
         """
         # parse from json to python dict
-        invoice = self.load_invoice(invoice_file)
+        invoice = self.load_invoice(invoice_file, save_json)
 
         # generate invoice (PDF + XML)
         generator = InvoiceGenerator()
-        xml = generator.generate(invoice, out_file, save_xml, save_json, no_cleanup)
+        xml = generator.generate(invoice, out_file, save_xml, no_cleanup)
         self.validate_xml(xml)
 
     def generate_pdf(self, invoice_file, out_file, no_cleanup):
@@ -230,7 +230,7 @@ class Invoicer():
         with open(config_file, "w") as fd:
             json.dump(config, fd, indent=4)
 
-    def load_invoice(self, invoice_file):
+    def load_invoice(self, invoice_file, save_json):
         """load invoice data from json fd"""
         with open(invoice_file, "r") as fd:
             invoice = json.load(fd)
@@ -238,6 +238,13 @@ class Invoicer():
         invoice = mergedict(invoice, self.config)
         # apply any invoice parameters that should be overridden
         invoice = mergedict(invoice, params_to_dict(self.params))
+
+        # save json?
+        if save_json:
+            json_name = os.path.splitext(invoice_file,)[0] + "-generated.json"
+            with open(json_name, "w") as fd:
+                json.dump(invoice, fd, indent=4, default=str)
+                log.info(f"saved \"{json_name}\"")
 
         # set precision for decimal.Decimal instances
         decimal.getcontext().prec = invoice['settings']['precision']

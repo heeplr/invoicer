@@ -25,7 +25,7 @@ class InvoiceGenerator:
             autoescape=select_autoescape(['html', 'xml', 'svg'])
         )
 
-    def generate(self, invoice, out_file, save_xml, save_json, no_cleanup):
+    def generate(self, invoice, out_file, save_xml, no_cleanup):
         """
         generate complete e-invoice
         1. generate plain PDF from invoice.json and template
@@ -38,13 +38,6 @@ class InvoiceGenerator:
         :param no_cleanup: don't cleanup after PDF generator if True
         :param params: json encoded params to override invoice json
         """
-        # save json?
-        if save_json:
-            json_name = os.path.splitext(out_file,)[0] + "-generated.json"
-            with open(json_name, "w") as fd:
-                json.dump(invoice, fd, indent=4, default=str)
-                log.info(f"saved \"{json_name}\"")
-
         # generate XML
         xml_content = self.generate_xml(invoice)
 
