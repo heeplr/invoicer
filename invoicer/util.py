@@ -29,7 +29,7 @@ def params_to_dict(parameters):
     r = {}
     for p in parameters:
         pdict = json.loads(p)
-        r = { **r, **pdict}
+        r = mergedict(r, pdict)
     return r
 
 def mergedict(a: dict, b: dict, path=[]):
