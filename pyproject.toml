@@ -24,8 +24,8 @@ invoicer-tui = "invoicer.tui:main"
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-py-modules = ['invoicer']
+[tool.setuptools.packages.find]
+include = ["invoicer*"]
 
 [tool.black]
 exclude = '''
