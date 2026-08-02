@@ -1,4 +1,6 @@
 
+import sys
+
 from drafthorse.models.document import Document
 from jinja2 import Environment, ChoiceLoader, FileSystemLoader, PackageLoader, select_autoescape
 import logging
@@ -42,10 +44,13 @@ class InvoiceGenerator:
         xml_content = self.generate_xml(invoice)
 
         # generate PDF from invoice + template
-        self.generate_pdf(invoice, out_file, no_cleanup)
+        out_file = self.generate_pdf(invoice, out_file, no_cleanup)
 
-        # attach XML
-        self.attach_xml_to_pdf(xml_content, out_file, out_file)
+        # did we use a PDF generator?
+        if out_file.lower().endswith(".pdf"):
+            # attach XML to PDF
+            self.attach_xml_to_pdf(xml_content, out_file, out_file)
+
         # keep XML?
         if save_xml:
             xml_name = os.path.splitext(out_file,)[0] + ".xml"
@@ -68,7 +73,9 @@ class InvoiceGenerator:
         match invoice['settings']['generator']:
             # generate plain HTML
             case "plain":
-                generator = GeneratorHtml()
+                generator = GeneratorPlain()
+                # replace default .pdf suffix
+                out_file = ".".join(out_file.split(".")[0:-1] + ["txt"])
 
             # generate SVG
             case "rsvgconvert":
@@ -142,7 +149,11 @@ class InvoiceGenerator:
         # cleanup generator stuff
         if no_cleanup:
             return
-        generator.cleanup()
+
+        if hasattr(generator, "cleanup"):
+            generator.cleanup()
+
+        return out_file
 
     def generate_xml(self, invoice):
         """"generate digital invoice XML"""
@@ -173,6 +184,10 @@ class InvoiceGenerator:
 
     def _page_rowcount(self, invoice, page):
         """get max. amount of lines for certain page"""
+        # infinite rows if there's no rowcount setting
+        if "rowcount_per_page" not in invoice['settings']:
+            return sys.maxsize
+
         rowcount = invoice['settings']['rowcount_per_page']['*']['wo_footer']
         if str(page) in invoice['settings']['rowcount_per_page']:
             rowcount = invoice['settings']['rowcount_per_page'][str(page)]['wo_footer']
@@ -180,6 +195,10 @@ class InvoiceGenerator:
 
     def _page_rowcount_w_footer(self, invoice, page):
         """get max. amount of lines for certain page"""
+        # infinite rows if there's no rowcount setting
+        if "rowcount_per_page" not in invoice['settings']:
+            return sys.maxsize
+
         rowcount = invoice['settings']['rowcount_per_page']['*']['w_footer']
         if str(page) in invoice['settings']['rowcount_per_page']:
             rowcount = invoice['settings']['rowcount_per_page'][str(page)]['w_footer']
@@ -187,6 +206,10 @@ class InvoiceGenerator:
 
     def _pagecount(self, invoice):
         """calculate total amount of pages for this invoice"""
+        # always treat as single page if there's no rowcount setting
+        if "rowcount_per_page" not in invoice['settings']:
+            return 1
+
         pagecount = 0
         itemcount = len(invoice['data']['trade']['items'])
         while itemcount > 0:
