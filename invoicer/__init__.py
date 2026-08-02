@@ -28,7 +28,7 @@ CONFIG_DEFAULT = {
                 "seller": {
                     "name": "Doe Inc.",
                     "legal_organization": {
-                        "id": "HBR 1234567"
+                        "id": "HRB 1234567"
                     },
                     "contact": {
                         "person_name": "John Doe",
