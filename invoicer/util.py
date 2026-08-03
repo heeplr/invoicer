@@ -1,6 +1,28 @@
 import logging
 import json
 
+def apply_fun_at_path(d, path, fun):
+    """apply function to element at path"""
+    # recurse into every item if we're currently inside a list
+    if isinstance(d, list):
+        for item in d:
+            apply_fun_at_path(item, path, fun)
+        return True
+
+    # not a dict, or this key doesn't exist here - nothing to do
+    if not isinstance(d, dict) or path[0] not in d:
+        return False
+
+    key, rest = path[0], path[1:]
+    # reached the target key
+    if not rest:
+        if isinstance(d[key], list):
+            d[key] = fun(d[key])
+        return True
+    # descend further
+    apply_fun_at_path(d[key], rest, fun)
+
+
 def dict_to_obj(d, obj, path=[]):
     for key, value in d.items():
         # got a nested dict?

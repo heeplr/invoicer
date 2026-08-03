@@ -7,7 +7,20 @@ from drafthorse.models.document import Document
 from drafthorse.models.note import IncludedNote
 from drafthorse.models.party import *
 from drafthorse.models.payment import *
+from drafthorse.models.product import (
+    ProductCharacteristic,
+    ProductClassification,
+    ProductInstance,
+    ReferencedProduct,
+)
+from drafthorse.models.references import (
+    AdditionalReferencedDocument,
+    InvoiceReferencedDocument,
+    LineAdditionalReferencedDocument,
+)
+from drafthorse.models.trade import AdvancePayment, IncludedTradeTax, LogisticsServiceCharge
 from drafthorse.models.tradelines import *
+
 import enum
 import logging
 import math
@@ -106,16 +119,48 @@ class Invoicer():
 
     # paths to elements that hold datetime() objects
     DATE_PATHS = [
-        "header.issue_date_time",
-        "trade.agreement.seller_order.issue_date_time",
-        "trade.agreement.buyer_order.issue_date_time",
-        "trade.agreement.customer_order.issue_date_time",
-        "trade.items.settlement.period.start",
-        "trade.items.settlement.period.end",
-        "trade.settlement.period.start",
-        "trade.settlement.period.end",
-        "trade.settlement.terms.due"
+        # -- header --------------------------------------------------------
+        "header.issue_date_time",                                        # BT-2  invoice issue date (BASIC)
+        "header.effective_period.complete",                              # contractual due date (EXTENDED)
+
+        # -- trade.agreement (document level references) -------------------
+        "trade.agreement.seller_order.issue_date_time",                  # BT-14 sales order ref. date (COMFORT)
+        "trade.agreement.buyer_order.issue_date_time",                   # BT-13 purchase order ref. date (BASIC)
+        "trade.agreement.customer_order.issue_date_time",                # ultimate customer order ref. date (COMFORT)
+        "trade.agreement.contract.issue_date_time",                      # BT-12 contract reference date (COMFORT)
+        "trade.agreement.additional_references.issue_date_time",         # BG-24 supporting document date (COMFORT)
+
+        # -- trade.delivery --------------------------------------------------
+        "trade.delivery.event.occurrence",                               # BT-72 actual delivery date (BASIC)
+        "trade.delivery.despatch_advice.issue_date_time",                # despatch advice date (COMFORT)
+        "trade.delivery.delivery_note.issue_date_time",                  # delivery note date (EXTENDED)
+        "trade.delivery.receiving_advice.issue_date_time",               # receiving advice date (COMFORT)
+
+        # -- trade.items (line level) ----------------------------------------
+        "trade.items.agreement.buyer_order.issue_date_time",             # line level order ref. date (EXTENDED)
+        "trade.items.agreement.contract.issue_date_time",                # line level contract ref. date (EXTENDED)
+        "trade.items.agreement.customer_order.issue_date_time",          # line level cust. order ref. date (EXTENDED)
+        "trade.items.agreement.additional_references.issue_date_time",   # line level supporting doc date (COMFORT)
+        "trade.items.delivery.event.occurrence",                         # line level actual delivery date (EXTENDED)
+        "trade.items.delivery.despatch_advice.issue_date_time",          # line level despatch advice date (EXTENDED)
+        "trade.items.delivery.delivery_note.issue_date_time",            # line level delivery note date (EXTENDED)
+        "trade.items.delivery.receiving_advice.issue_date_time",         # line level receiving advice date (EXTENDED)
+        "trade.items.settlement.period.start",                           # BT-134 invoice line period start (COMFORT)
+        "trade.items.settlement.period.end",                             # BT-135 invoice line period end (COMFORT)
+        "trade.items.settlement.invoice_referenced_document.issue_date_time",  # line preceding invoice date (EXTENDED)
+
+        # -- trade.settlement --------------------------------------------------
+        "trade.settlement.period.start",                                 # BT-73  invoicing period start (BASIC)
+        "trade.settlement.period.end",                                   # BT-74  invoicing period end (BASIC)
+        "trade.settlement.terms.due",                                    # BT-9   payment due date (COMFORT)
+        "trade.settlement.terms.penalty_terms.basis_date_time",          # payment penalty basis date (EXTENDED)
+        "trade.settlement.terms.discount_terms.basis_date_time",         # payment discount basis date (EXTENDED)
+        "trade.settlement.invoice_currency.date_time_string",            # BT currency exchange rate date (EXTENDED)
+        "trade.settlement.invoice_referenced_document.issue_date_time",  # BT-25 preceding invoice date (BASIC)
+        "trade.settlement.advance_payment.received_date",                # advance payment received date (EXTENDED)
+        "trade.settlement.trade_tax.tax_point_date",                     # BT-7/8 VAT point date (COMFORT)
     ]
+
 
     # certain paths need to be converted to drafthorse objects
     # (sorted by path length, so evaluation is inside out)
@@ -139,11 +184,49 @@ class Invoicer():
             [ "FinancialCard", "trade.settlement.payment_means.financial_card"],
             [ "PayerFinancialAccount", "trade.settlement.payment_means.payer_account" ],
             [ "PayeeFinancialAccount", "trade.settlement.payment_means.payee_account" ],
-            [ "PayeeFinancialInstitution", "trade.settlement.payment_means.payee_institution" ]
+            [ "PayeeFinancialInstitution", "trade.settlement.payment_means.payee_institution" ],
+
+            # -- EN16931: seller tax representative (BG-11) --------------
+            [ "TaxRegistration", "trade.agreement.seller_tax_representative_party.tax_registrations" ],
+
+            # -- EXTENDED: end user / settlement party detail ------------
+            [ "TaxRegistration", "trade.agreement.end_user.tax_registrations" ],
+            [ "TaxRegistration", "trade.settlement.invoicer.tax_registrations" ],
+            [ "TaxRegistration", "trade.settlement.invoicee.tax_registrations" ],
+
+            # -- COMFORT/EXTENDED: delivery party detail ------------------
+            [ "TaxRegistration", "trade.delivery.ship_to.tax_registrations" ],
+            [ "TaxRegistration", "trade.delivery.ship_from.tax_registrations" ],
+            [ "TaxRegistration", "trade.delivery.ultimate_ship_to.tax_registrations" ],
+
+            # -- BASIC/COMFORT: document references -----------------------
+            [ "AdditionalReferencedDocument", "trade.agreement.additional_references" ],
+
+            # -- BASIC/COMFORT/EXTENDED: allowances, charges & advance payments --
+            [ "TradeAllowanceCharge", "trade.settlement.allowance_charge" ],
+            [ "CategoryTradeTax", "trade.settlement.allowance_charge.trade_tax" ],
+            [ "LogisticsServiceCharge", "trade.settlement.service_charge" ],
+            [ "AppliedTradeTax", "trade.settlement.service_charge.trade_tax" ],
+            [ "AdvancePayment", "trade.settlement.advance_payment" ],
+            [ "IncludedTradeTax", "trade.settlement.advance_payment.included_trade_tax" ],
+
+            # -- line level (trade.items) ----------------------------------
+            [ "IncludedNote", "trade.items.document.notes" ],
+            [ "LineAdditionalReferencedDocument", "trade.items.agreement.additional_references" ],
+            [ "AllowanceCharge", "trade.items.agreement.gross.charge" ],
+            [ "TradeAllowanceCharge", "trade.items.settlement.allowance_charge" ],
+            [ "InvoiceReferencedDocument", "trade.items.settlement.invoice_referenced_document" ],
+            [ "ProductCharacteristic", "trade.items.product.characteristics" ],
+            [ "ProductClassification", "trade.items.product.classifications" ],
+            [ "ProductInstance", "trade.items.product.instance" ],
+            [ "ReferencedProduct", "trade.items.product.included_products" ],
+            [ "TaxRegistration", "trade.items.delivery.ship_to.tax_registrations" ],
+            [ "TaxRegistration", "trade.items.delivery.ultimate_ship_to.tax_registrations" ],
         ],
         key=lambda t: len(t[1].split(".")),
         reverse=True
     )
+
 
     def __init__(self, configfile, configparms):
         # use default config path if no configpath was given
@@ -264,34 +347,18 @@ class Invoicer():
 
         # create drafthorse specific classes from json
         for (classname, path) in self.DRAFTHORSE_CLASSES:
-            # check if path exists
-            path = path.split(".")
-            # walk path
-            d = data
-            parent = None
-            for p in path:
-                # not in data?
-                if not p in d:
-                    # skip
-                    break
-                parent = d
-                d = d[p]
-            # path exists
-            else:
-                # got a list of objects to create?
-                if isinstance(d, list):
-                    result = []
-                    for o in d:
-                        result += [ self._json_to_obj(classname, o, path) ]
-                    # store new list of objects
-                    parent[path[-1]] = result
-                else:
-                    self._json_to_obj(classname, d, path)
-
+            pathlist = path.split(".")
+            apply_fun_at_path(
+                data, pathlist,
+                lambda values, classname=classname, pathlist=pathlist: [
+                    self._json_to_obj(classname, o, pathlist) for o in values
+                ]
+            )
         return data
 
     def _json_to_obj(self, classname, data, path):
         """create a drafthorse specific object from json data"""
+        log.debug(f"{path}: {classname}")
         klass = globals()[classname]
         obj = klass()
         dict_to_obj(data, obj, path)
