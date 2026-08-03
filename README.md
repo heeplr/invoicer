@@ -55,7 +55,7 @@ Commands:
 ```
 
 ```bash
-$ invoicer generate --help  
+$ invoicer generate --help
 loading config: "config.json"
 Usage: invoicer generate [OPTIONS] INVOICE_JSON [PDF_OUT]
 
@@ -80,3 +80,7 @@ Use custom config and set output filename:
 Set a parameter from commandline argument:
 
 ```$ invoicer --parameter '{ "data":{ "trade":{ "settlement":{ "terms": [{ "due": "01.01.2050" }]}}}}' generate examples/invoice.json```
+
+
+# TODO
+* add WeasyPrint generator?
